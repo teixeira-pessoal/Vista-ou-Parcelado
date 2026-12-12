@@ -1,6 +1,6 @@
 {
-  "name": "À vista ou parcelado",
-  "short_name": "À vista ou parcelado",
+  "name": "À Vista ou Parcelado",
+  "short_name": "À Vista ou Parcelado",
   "description": "Decide se vale mais parcelar no cartão ou pagar à vista, considerando o rendimento do dinheiro aplicado.",
   "lang": "pt-BR",
   "start_url": "./",

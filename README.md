@@ -1,4 +1,4 @@
-# À vista ou parcelado
+# À Vista ou Parcelado
 
 Calculadora para decidir entre pagar uma compra à vista (Pix) ou parcelar no cartão de crédito, considerando quanto o dinheiro rende aplicado até o pagamento de cada fatura.
 
