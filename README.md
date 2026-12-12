@@ -1,4 +1,4 @@
-# Parcelar ou à vista?
+# À vista ou parcelado
 
 Calculadora para decidir entre pagar uma compra à vista (Pix) ou parcelar no cartão de crédito, considerando quanto o dinheiro rende aplicado até o pagamento de cada fatura.
 
@@ -6,7 +6,7 @@ Funciona direto no navegador, sem instalação. No celular, use "Adicionar à te
 
 ## Como usar
 
-1. Na primeira vez, abra **Configurações** e informe:
+1. Na primeira vez, toque em **Ajustar** e informe:
    - o dia de fechamento e o dia de vencimento da fatura do cartão;
    - o rendimento da sua aplicação em % do CDI (o padrão é 115%).
 2. Em cada compra, informe:
