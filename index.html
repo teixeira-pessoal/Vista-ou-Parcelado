@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parcelar ou à vista?</title>
-<meta name="claude:search" content="Calculadora que diz se vale mais a pena parcelar uma compra no cartão de crédito ou pagar à vista no Pix, considerando o rendimento do dinheiro aplicado a um percentual do CDI até cada vencimento de fatura. Mostra o veredito, o ganho em reais a valor de hoje, o desconto de equilíbrio e os juros embutidos no parcelamento. Simulador financeiro de página única, branco com faixa azul.">
-<meta name="theme-color" content="#1d2bd8">
+<meta name="claude:search" content="Calculadora que diz se vale mais a pena parcelar uma compra no cartão de crédito ou pagar à vista no Pix, considerando o rendimento do dinheiro aplicado a um percentual do CDI até cada vencimento de fatura. Mostra um veredito grande, a curva do dinheiro aplicado pagando as parcelas, o desconto mínimo no Pix e os juros embutidos no parcelamento. Página branca com faixa verde-esmeralda e destaque amarelo, feita para o celular.">
+<meta name="theme-color" content="#0d5c45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Parcelar?">
@@ -13,118 +13,222 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceef6);--mute:light-dark(#5a5f6e,#a0a6ba);--line:light-dark(#dcdfe7,#2a2f45);--field:light-dark(#f3f4f8,#161a2c);--blue:light-dark(#1d2bd8,#4a57f0);--soft:light-dark(#e8eafc,#1a1f45);--dark:light-dark(#14110f,#eceef6);--darkInk:light-dark(#fff,#0d0e18)}
+:root{color-scheme:light dark;
+ --paper:light-dark(#ffffff,#0b1511);
+ --ink:light-dark(#0f1d17,#e4eee8);
+ --mute:light-dark(#56665e,#93a59c);
+ --line:light-dark(#d5e1da,#24382f);
+ --field:light-dark(#f1f6f3,#122019);
+ --mint:light-dark(#e0f0e7,#16291f);
+ --emer:light-dark(#0d5c45,#3fb487);
+ --deep:light-dark(#0d5c45,#0f4f3c);
+ --night:light-dark(#13241d,#1c3229);
+ --sun:#f5c518;
+ --g:clamp(16px,4vw,32px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--emer);outline-offset:3px}
 .scroll{overflow-x:auto}
-h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
-header{background:var(--blue);color:#fff}
-header div{max-width:1240px;margin:auto;padding:28px 16px 24px}
-h1{font-size:clamp(32px,6vw,48px)}
-header p{margin:10px 0 0;max-width:62ch;opacity:.92}
-main{max-width:1240px;margin:auto;padding:24px 16px 48px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#out{position:sticky;top:16px}}
-form{display:grid;gap:18px}
-.box{border:1px solid var(--line);border-radius:14px;padding:18px}
-.box h2{font-size:24px;margin-bottom:12px}
-label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
-input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);width:100%}
-input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.row2,.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-.box>label,.row2,.seg{margin-top:12px}
-.box>h2+label,.box>h2+.seg{margin-top:0}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;background:var(--field)}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--g)}
+
+/* topo */
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:18px 14px}
+h1{margin:0;font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.cfgbtn{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:999px;background:none;text-align:left;font-size:14px;line-height:1.3;color:var(--mute)}
+.cfgbtn b{flex:none;font-weight:700;color:var(--paper);background:var(--ink);border-radius:999px;padding:8px 14px}
+.cfgbtn.alerta{border-color:var(--sun)}
+
+/* grade */
+main.wrap{display:grid;gap:28px;padding-block:8px 56px}
+@media(min-width:960px){main.wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;padding-top:24px}#out{position:sticky;top:20px}}
+
+/* entradas */
+.entrada{display:grid}
+.opc{margin:0;border:0;padding:18px 16px 20px;border-radius:20px;background:var(--field)}
+.opc legend{float:left;width:100%;padding:0;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.opc legend small{font-weight:500;font-size:14px;color:var(--mute);letter-spacing:0}
+.money{clear:both;display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--line);padding-bottom:2px;transition:border-color .2s}
+.money:focus-within{border-color:var(--emer)}
+.money span{font-size:22px;font-weight:600;color:var(--mute)}
+.money input{flex:1;width:100%;border:0;background:none;padding:0;min-height:52px;font-size:clamp(34px,9vw,42px);font-weight:800;letter-spacing:-.03em}
+.money input:focus{outline:none}
+.money input::placeholder{color:var(--line)}
+.info{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.ou{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:44px;height:44px;margin:-12px 0;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:15px;font-weight:700;color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.stepper{display:inline-flex;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px}
+.stepper button{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px;line-height:1}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper select{appearance:none;-webkit-appearance:none;border:0;background:none;min-height:44px;width:50px;padding:0;text-align:center;text-align-last:center;font-size:19px;font-weight:800;cursor:pointer}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:999px}
 .seg label{position:relative}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:8px;color:var(--ink);font-size:15px;cursor:pointer;text-align:center}
-.seg input:checked+span{background:var(--blue);color:#fff}
-.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
-.hint b{color:var(--ink);font-weight:600}
-.warn{color:light-dark(#9a3b00,#ffb37a)}
-.sample{font-size:13px;color:var(--mute);margin:-6px 0 0}
-button{font:inherit;cursor:pointer}
-.ghost{min-height:44px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:8px 16px;justify-self:start}
-.link{background:none;border:0;padding:0 2px;color:var(--blue);text-decoration:underline;font-weight:600;min-height:32px}
-summary{cursor:pointer;font-weight:600;min-height:28px}
-summary span{font-weight:400;color:var(--mute);font-size:14px}
-#cfg[open] summary{margin-bottom:14px}
-a{color:var(--blue)}
-.verdict{background:var(--blue);color:#fff;border-radius:16px;padding:24px}
-.verdict.vista{background:var(--dark);color:var(--darkInk)}
-.verdict.empate{background:var(--soft);color:var(--ink)}
-.verdict small{font-size:14px;opacity:.85}
-.verdict h2{font-size:clamp(34px,6vw,52px);margin:6px 0 4px}
-.verdict .big{font-family:Spectral,Georgia,serif;font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0}
-.verdict p{margin:8px 0 0;max-width:60ch}
-.bars{margin:22px 0 6px;display:grid;gap:12px}
-.bar div{display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}
-.bar b{font-weight:600}
-.bar i{display:block;height:14px;border-radius:4px;background:var(--line);margin-top:4px}
-.bar.best i{background:var(--blue)}
-.facts{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
-.facts li{border-top:1px solid var(--line);padding-top:12px}
-.facts b{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
-th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg span{display:flex;align-items:center;min-height:38px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:3px solid var(--emer);outline-offset:2px}
+.quando{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:4px 4px 12px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.quando input{border:1px solid var(--line);border-radius:12px;background:var(--field);min-height:44px;padding:6px 10px;font-size:16px;font-weight:600}
+.agenda{margin:12px 4px 0;font-size:15px;color:var(--mute);line-height:1.45}
+.agenda b{color:var(--ink);font-weight:600}
+.rodape{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:14px 4px 0}
+.sample{margin:0;font-size:14px;color:var(--mute);flex:1 1 220px}
+.ghost{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;font-size:15px;font-weight:600}
+
+/* veredito */
+.verdict{margin-inline:calc(var(--g) * -1);padding:30px var(--g) 32px;background:var(--deep);color:#fff;transition:background-color .35s}
+@media(min-width:960px){.verdict{margin-inline:0;border-radius:28px;padding:36px 40px 38px}}
+.verdict h2{margin:0;font-size:clamp(52px,14vw,84px);font-weight:900;letter-spacing:-.045em;line-height:.92}
+.verdict .amt{margin:16px 0 0;font-size:clamp(24px,6vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--sun)}
+.verdict .amt span{font-size:17px;font-weight:600;letter-spacing:0;color:#fff;opacity:.85}
+.verdict .why{margin:8px 0 0;max-width:44ch;font-size:17px;opacity:.9}
+.verdict.vista{background:var(--night)}
+.verdict.empate,.verdict.vazio{background:var(--mint);color:var(--ink)}
+.verdict.empate .amt,.verdict.vazio .amt{color:var(--emer)}
+.verdict.empate .amt span{color:var(--ink)}
+.verdict.vazio h2{font-size:clamp(36px,9vw,52px)}
+
+/* curva */
+.curva{margin:28px 0 0}
+.curva figcaption{font-size:16px;max-width:56ch}
+.curva figcaption b{font-weight:700}
+.curva svg{display:block;width:100%;height:210px;margin-top:12px;overflow:visible}
+.curva .area{fill:var(--mint)}
+.curva .ln{fill:none;stroke:var(--emer);stroke-width:2.5;stroke-linejoin:round}
+.curva .zero{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4}
+.curva .dot{fill:var(--paper);stroke:var(--emer);stroke-width:2}
+.curva .fim{fill:var(--sun);stroke:var(--ink);stroke-width:2}
+.curva text{font-size:13px;fill:var(--mute)}
+.curva text.forte{font-size:15px;font-weight:700;fill:var(--ink)}
+
+/* números */
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:32px}
+.num{border-top:2px solid var(--ink);padding-top:12px}
+.num h3{margin:0;font-size:15px;font-weight:600;color:var(--mute)}
+.num strong{display:block;margin:2px 0 6px;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.num p{margin:0;font-size:15px;color:var(--mute)}
+.num p b{color:var(--ink);font-weight:600}
+
+/* parcelas */
+.parcelas{margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.parcelas summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:56px;font-weight:700;cursor:pointer}
+.parcelas summary::-webkit-details-marker{display:none}
+.parcelas summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}
+.parcelas[open] summary::after{content:"−"}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-th{font-weight:600;color:var(--mute)}
-tfoot td{font-weight:600;border-bottom:0}
-.note{font-size:13px;color:var(--mute);margin-top:16px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+th{font-size:13px;font-weight:600;color:var(--mute)}
+tr.tot td{font-weight:700;border-bottom:0}
+.nota{margin:20px 0 0;font-size:14px;color:var(--mute);max-width:70ch}
+
+/* folha de ajustes */
+dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:28px 28px 0 0;background:var(--paper);color:var(--ink)}
+@media(min-width:640px){dialog{margin:auto;border-radius:28px}}
+dialog::backdrop{background:rgb(6 18 13 / .55)}
+.sheet{padding:22px var(--g) 28px}
+.sheet header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet h2:focus{outline:none}
+.sheet h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.fechar{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;font-size:22px;line-height:1}
+.sheet h3{margin:24px 0 10px;font-size:17px;font-weight:700}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.field input{width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field);font-size:18px;font-weight:700;color:var(--ink)}
+.sheet .hint{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.sheet .hint.alerta{color:light-dark(#8a5a00,#f5c518);font-weight:600}
+.sheet a{color:var(--emer)}
+.primary{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-size:17px;font-weight:700}
+
+@media(max-width:600px){table{font-size:14px}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}th,td{padding-inline:4px}}
+.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 22px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-size:19px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px rgb(255 255 255 / .22),0 8px 28px rgb(6 18 13 / .28);transition:transform .25s,opacity .25s}
+.barra .amt{color:var(--sun);font-size:18px}
+.barra.vista{background:var(--night)}
+.barra.empate{background:var(--mint);color:var(--ink)}
+.barra.empate .amt{color:var(--emer)}
+.barra.off{transform:translateY(160%);opacity:0;pointer-events:none}
+@media(min-width:960px){.barra{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
 <body>
-<header><div>
-<h1>Parcelar ou à vista?</h1>
-<p>Compare o Pix com o parcelamento no cartão contando quanto o seu dinheiro rende na aplicação até cada fatura.</p>
+<header class="top"><div class="wrap">
+ <h1>Parcelar ou à vista?</h1>
+ <button type="button" class="cfgbtn" id="abrirCfg"><span id="cfgResumo">Aplicação a 115% do CDI.</span><b>Ajustar</b></button>
 </div></header>
-<main>
-<form id="f" autocomplete="off" novalidate>
- <section class="box">
-  <h2>À vista</h2>
-  <label>Valor no Pix (sai hoje)<input id="vista" inputmode="decimal" placeholder="0,00"></label>
- </section>
- <section class="box">
-  <h2>Parcelado no cartão</h2>
-  <div class="seg" role="radiogroup" aria-label="Como informar o parcelado">
-   <label><input type="radio" name="modo" value="total" checked><span>Valor total</span></label>
-   <label><input type="radio" name="modo" value="parcela"><span>Valor da parcela</span></label>
+
+<main class="wrap">
+<form id="f" class="entrada" autocomplete="off" novalidate>
+ <fieldset class="opc">
+  <legend>À vista <small>no Pix, sai hoje</small></legend>
+  <label class="money"><span>R$</span><input id="vista" inputmode="decimal" placeholder="0,00" aria-label="Valor à vista no Pix"></label>
+ </fieldset>
+ <div class="ou" aria-hidden="true">ou</div>
+ <fieldset class="opc">
+  <legend>Parcelado <small>no cartão</small></legend>
+  <label class="money"><span>R$</span><input id="valor" inputmode="decimal" placeholder="0,00" aria-label="Valor parcelado"></label>
+  <p class="info" id="parcInfo"></p>
+  <div class="ctrl">
+   <div class="stepper">
+    <button type="button" id="menos" aria-label="Menos parcelas">−</button>
+    <select id="n" aria-label="Número de parcelas"></select>
+    <button type="button" id="mais" aria-label="Mais parcelas">+</button>
+   </div>
+   <div class="seg" role="radiogroup" aria-label="O valor digitado é">
+    <label><input type="radio" name="modo" value="total" checked><span>Total</span></label>
+    <label><input type="radio" name="modo" value="parcela"><span>Parcela</span></label>
+   </div>
   </div>
-  <div class="row2">
-   <label><span id="lblValor">Valor total</span><input id="valor" inputmode="decimal" placeholder="0,00"></label>
-   <label>Parcelas<select id="n"></select></label>
-  </div>
-  <label>Data da compra<input type="date" id="compra"></label>
-  <p class="hint" id="agenda"></p>
- </section>
- <p class="sample" id="sample">Exemplo preenchido: troque pelos valores da sua compra e, na primeira vez, ajuste o fechamento e o vencimento do seu cartão em Configurações.</p>
- <button type="button" id="limpar" class="ghost">Limpar compra</button>
- <details id="cfg" class="box">
-  <summary>Configurações <span id="cfgResumo"></span></summary>
-  <div class="grid2">
-   <label>CDI (% ao ano)<input id="cdi" inputmode="decimal"></label>
-   <label>Data desse CDI<input type="date" id="cdiData"></label>
-   <label>Rendimento da aplicação (% do CDI)<input id="pct" inputmode="decimal"></label>
-   <label>Dia de fechamento da fatura<input id="fech" inputmode="numeric"></label>
-   <label>Dia de vencimento da fatura<input id="venc" inputmode="numeric"></label>
-  </div>
-  <p class="hint" id="cdiAviso"></p>
-  <p class="hint">Confira o CDI atual no site da <a href="https://www.b3.com.br/">B3</a> ou do <a href="https://www.bcb.gov.br/">Banco Central</a> (www.b3.com.br, www.bcb.gov.br). Quando há internet, o CDI é atualizado sozinho pelo Banco Central; se a consulta falhar, vale o último valor salvo. Tudo fica salvo neste navegador.</p>
- </details>
+ </fieldset>
+ <label class="quando">Data da compra<input type="date" id="compra"></label>
+ <p class="agenda" id="agenda"></p>
+ <div class="rodape">
+  <p class="sample" id="sample">Valores de exemplo. Troque pelos da sua compra e, na primeira vez, confira as datas do seu cartão em Ajustar.</p>
+  <button type="button" id="limpar" class="ghost">Limpar valores</button>
+ </div>
 </form>
+
 <section id="out" aria-live="polite">
- <div id="verdict" class="verdict"></div>
- <div id="bars" class="bars"></div>
- <ul id="facts" class="facts"></ul>
- <details id="det" class="box"><summary>Ver parcela a parcela</summary>
-  <div class="scroll"><table class="stack"><thead><tr><th>Parcela</th><th>Pagamento</th><th>Dias úteis</th><th>Valor</th><th>Valor hoje</th><th>Rendeu</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div id="verdict" class="verdict vazio"><h2>Preencha os valores.</h2></div>
+ <figure class="curva" id="curva">
+  <figcaption id="curvaTxt"></figcaption>
+  <svg id="svg" role="img" aria-label="Saldo da aplicação ao longo das parcelas"></svg>
+ </figure>
+ <div class="numeros" id="numeros"></div>
+ <details class="parcelas" id="det">
+  <summary id="detTxt">Ver parcela por parcela</summary>
+  <div class="scroll"><table><thead><tr><th>Parcela</th><th>Pagamento</th><th>Dias úteis</th><th>Valor</th><th>Valor hoje</th><th>Rendeu</th></tr></thead><tbody id="tb"></tbody></table></div>
  </details>
- <p class="note">Premissas: aplicação isenta de IR com resgate diário; rendimento contado em dias úteis, descontando os feriados nacionais; cada fatura é paga no vencimento ou no próximo dia útil; compras feitas no dia do fechamento ou depois entram na fatura seguinte. "Valor hoje" é quanto você precisaria aplicar hoje para pagar aquela parcela na data.</p>
+ <p class="nota">O cálculo considera uma aplicação isenta de IR com resgate diário e conta o rendimento só em dias úteis, descontando os feriados nacionais. Cada fatura é paga no vencimento ou no próximo dia útil, e compras feitas no dia do fechamento ou depois entram na fatura seguinte. "Valor hoje" é quanto você precisaria deixar aplicado hoje para pagar aquela parcela na data.</p>
 </section>
 </main>
+
+<button type="button" class="barra off" id="barra" aria-label="Ver o resultado"><span id="barraTit"></span><span class="amt" id="barraAmt"></span></button>
+
+<dialog id="cfg" aria-labelledby="cfgTitulo">
+ <form method="dialog" class="sheet" id="cfgForm" autocomplete="off">
+  <header><h2 id="cfgTitulo" tabindex="-1" autofocus>Ajustes</h2><button class="fechar" value="ok" aria-label="Fechar">×</button></header>
+  <h3>Sua aplicação</h3>
+  <div class="pair">
+   <label class="field">Rende (% do CDI)<input id="pct" inputmode="decimal"></label>
+   <label class="field">CDI (% ao ano)<input id="cdi" inputmode="decimal"></label>
+  </div>
+  <label class="field" style="margin-top:12px">Data desse CDI<input type="date" id="cdiData"></label>
+  <p class="hint" id="cdiAviso"></p>
+  <h3>Seu cartão</h3>
+  <div class="pair">
+   <label class="field">Dia do fechamento<input id="fech" inputmode="numeric"></label>
+   <label class="field">Dia do vencimento<input id="venc" inputmode="numeric"></label>
+  </div>
+  <p class="hint">Compras no dia do fechamento ou depois entram na fatura seguinte.</p>
+  <p class="hint">Com internet, o CDI é atualizado sozinho pelo Banco Central; se a consulta falhar, vale o último valor salvo. Para conferir: <a href="https://www.bcb.gov.br/">Banco Central</a> (www.bcb.gov.br) ou <a href="https://www.b3.com.br/">B3</a> (www.b3.com.br). Os ajustes ficam salvos neste aparelho.</p>
+  <button class="primary" value="ok">Pronto</button>
+ </form>
+</dialog>
+
 <script>
 {
 // CORE-START
@@ -187,110 +291,155 @@ const hojeStr=()=>chave(new Date());
 const parseData=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 function num(s){s=String(s||'').trim().replace(/[R$\s%]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const pc=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const dec=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(v,d=2)=>dec(v,d)+'%';
 const dt=d=>d.toLocaleDateString('pt-BR');
-const dm=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const curta=d=>d.toLocaleDateString('pt-BR',{month:'short',year:'numeric'}).replace(' de ',' ').replace('.','');
 
 $('n').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i+1}">${i+1}x</option>`).join('');
 
-let cfg=ler(LSC);
-
-cfg=Object.assign({},PADRAO,cfg||{});
+let cfg=Object.assign({},PADRAO,ler(LSC)||{});
 if(!cfg.cdiData||cfg.cdiData<PADRAO.cdiData){cfg.cdi=PADRAO.cdi;cfg.cdiData=PADRAO.cdiData}
 for(const k of ['cdi','cdiData','pct','fech','venc'])$(k).value=cfg[k];
 
-const salvaCompra=ler(LSP);
-const compraIni=salvaCompra||EXEMPLO;
-$('vista').value=compraIni.vista||'';
-$('valor').value=compraIni.valor||'';
-$('n').value=compraIni.n||'1';
-document.querySelector(`input[name=modo][value=${compraIni.modo==='parcela'?'parcela':'total'}]`).checked=true;
+const salva=ler(LSP),ini=salva||EXEMPLO;
+$('vista').value=ini.vista||'';
+$('valor').value=ini.valor||'';
+$('n').value=ini.n||'1';
+document.querySelector(`input[name=modo][value=${ini.modo==='parcela'?'parcela':'total'}]`).checked=true;
 $('compra').value=hojeStr();
-$('sample').hidden=!!salvaCompra;
+$('sample').hidden=!!salva;
 
 const modo=()=>document.querySelector('input[name=modo]:checked').value;
+let fonteAuto=null,curva=null,estado=null,verdictVisivel=false;
+function barra(){const b=$('barra');if(!estado){b.classList.add('off');return}b.className='barra '+estado.c+(verdictVisivel?' off':'');$('barraTit').textContent=estado.t;$('barraAmt').textContent=estado.a}
 
 function salvar(){
- cfg={cdi:$('cdi').value,cdiData:$('cdiData').value,pct:$('pct').value,fech:$('fech').value,venc:$('venc').value};
- gravar(LSC,cfg);
+ gravar(LSC,{cdi:$('cdi').value,cdiData:$('cdiData').value,pct:$('pct').value,fech:$('fech').value,venc:$('venc').value});
  gravar(LSP,{vista:$('vista').value,modo:modo(),valor:$('valor').value,n:$('n').value});
 }
 
-function vazio(msg){
- $('verdict').className='verdict empate';
- $('verdict').innerHTML=`<small>Recomendação</small><h2>Faltam dados</h2><p>${msg}</p>`;
- $('bars').innerHTML='';$('facts').innerHTML='';$('tb').innerHTML='';$('agenda').textContent='';
+function vazio(titulo,msg){
+ const v=$('verdict');v.className='verdict vazio';
+ v.innerHTML=`<h2>${titulo}</h2><p class="why">${msg}</p>`;
+ curva=null;draw();estado=null;barra();
+ for(const id of ['curvaTxt','numeros','tb','agenda','parcInfo'])$(id).innerHTML='';
+ $('curva').hidden=true;$('numeros').hidden=true;$('det').hidden=true;
 }
 
 function render(){
- $('lblValor').textContent=modo()==='total'?'Valor total':'Valor de cada parcela';
+ const n=+$('n').value;
+ $('menos').disabled=n<=1;$('mais').disabled=n>=24;
  const cdi=num($('cdi').value),pct=num($('pct').value),fech=Math.round(num($('fech').value)),venc=Math.round(num($('venc').value));
  const cdiData=parseData($('cdiData').value);
- $('cfgResumo').textContent=isFinite(cdi)&&isFinite(pct)?`· CDI ${pc(cdi)} · ${pc(pct,0)} do CDI · fecha dia ${fech||'?'}, vence dia ${venc||'?'}`:'';
- const idade=cdiData?Math.round((new Date()-cdiData)/864e5):null;
- const aviso=$('cdiAviso');
- if(idade!==null&&idade>45){aviso.textContent=`O CDI informado é de ${dt(cdiData)}, há ${idade} dias. Confira se houve reunião do Copom desde então.`;aviso.className='hint warn'}
- else{aviso.textContent=cdiData?`CDI de ${dt(cdiData)}${fonteAuto&&fonteAuto.iso===$('cdiData').value?', atualizado automaticamente pelo Banco Central':''}.`:'';aviso.className='hint'}
+ const idade=cdiData?Math.round((new Date()-cdiData)/864e5):null,velho=idade!==null&&idade>45;
+ $('cfgResumo').textContent=velho?`O CDI salvo é de ${dt(cdiData)}. Confira se ele mudou.`:(pct>0&&fech&&venc?`Aplicação a ${dec(pct,0)}% do CDI. Cartão fecha dia ${fech} e vence dia ${venc}.`:'Informe sua aplicação e seu cartão.');
+ $('abrirCfg').classList.toggle('alerta',velho);
+ const av=$('cdiAviso');
+ av.className='hint'+(velho?' alerta':'');
+ av.textContent=!cdiData?'':velho?`Este CDI é de ${dt(cdiData)}, há ${idade} dias. Confira se houve reunião do Copom desde então.`:`CDI de ${dt(cdiData)}${fonteAuto&&fonteAuto.iso===$('cdiData').value?', atualizado automaticamente pelo Banco Central':''}.`;
 
- const vista=num($('vista').value),valor=num($('valor').value),n=+$('n').value,compra=parseData($('compra').value);
- if(!(cdi>0)||!(pct>0)){vazio('Informe o CDI e o rendimento da aplicação nas configurações.');return}
- if(!(fech>=1&&fech<=31)||!(venc>=1&&venc<=31)){vazio('Informe o dia de fechamento e o de vencimento do cartão nas configurações (1 a 31).');$('cfg').open=true;return}
- if(!(vista>0)||!(valor>0)){vazio('Preencha o valor à vista e o valor parcelado.');return}
- if(!compra){vazio('Informe a data da compra.');return}
+ const vista=num($('vista').value),valor=num($('valor').value),compra=parseData($('compra').value);
+ if(!(cdi>0)||!(pct>0))return vazio('Falta a sua taxa.','Toque em Ajustar e informe o CDI e quanto a sua aplicação rende.');
+ if(!(fech>=1&&fech<=31)||!(venc>=1&&venc<=31))return vazio('Falta o seu cartão.','Toque em Ajustar e informe o dia do fechamento e o do vencimento da fatura (de 1 a 31).');
+ if(!(vista>0)||!(valor>0))return vazio('Preencha os valores.','Digite quanto custa à vista no Pix e quanto custa parcelado no cartão.');
+ if(!compra)return vazio('Falta a data.','Informe a data da compra.');
 
  const totalCent=modo()==='total'?Math.round(valor*100):Math.round(valor*100)*n;
  const valores=dividir(totalCent,n);
  const r=calcular({vista,valores,compra,fech,venc,cdi,pct});
- const L=r.linhas,ult=L[L.length-1];
+ const L=r.linhas,ult=L[L.length-1],g=r.ganho;
 
- $('agenda').innerHTML=`${n===1?'Parcela única':`${n}x de ${brl(valores[n-1])}`}${valores[0]!==valores[n-1]?` (1ª de ${brl(valores[0])})`:''} · total <b>${brl(r.total)}</b>. A 1ª entra na fatura que fecha em <b>${dt(L[0].fechamento)}</b> e é paga em <b>${dt(L[0].pag)}</b>${n>1?`; a última, em ${dt(ult.pag)}`:''}.`;
+ $('parcInfo').textContent=modo()==='total'
+  ?(n===1?'Em uma parcela.':`${n}x de ${brl(valores[n-1])}${valores[0]!==valores[n-1]?`, com a primeira de ${brl(valores[0])}`:''}.`)
+  :`Total de ${brl(r.total)}.`;
+ $('agenda').innerHTML=`Entra na fatura que fecha em <b>${dt(L[0].fechamento)}</b>. ${n===1?'Pagamento':'A primeira parcela é paga'} em <b>${dt(L[0].pag)}</b>${n>1?` e a última em <b>${dt(ult.pag)}</b>`:''}.`;
 
- const g=r.ganho,v=$('verdict');
+ const v=$('verdict');
+ estado=g>=0.5?{c:'',t:'Parcele',a:'+ '+brl(g)}:g<=-0.5?{c:'vista',t:'Pague à vista',a:'+ '+brl(-g)}:{c:'empate',t:'Tanto faz',a:brl(Math.abs(g))};barra();
  if(g>=0.5){
   v.className='verdict';
-  v.innerHTML=`<small>Recomendação</small><h2>Parcele</h2><p class="big">+${brl(g)}</p><p>Parcelando, você fica com ${brl(g)} a mais em valor de hoje. Na prática, sobram cerca de ${brl(r.ganhoFuturo)} na aplicação depois da última parcela (${dt(ult.pag)}).</p>`;
+  v.innerHTML=`<h2>Parcele.</h2><p class="amt">+ ${brl(g)} <span>em dinheiro de hoje</span></p><p class="why">O que o dinheiro rende até cada fatura vale mais que o desconto do Pix.</p>`;
  }else if(g<=-0.5){
   v.className='verdict vista';
-  v.innerHTML=`<small>Recomendação</small><h2>Pague à vista</h2><p class="big">+${brl(-g)}</p><p>Pagando no Pix, você economiza ${brl(-g)} em valor de hoje. O desconto do à vista vale mais do que o dinheiro renderia até as faturas.</p>`;
+  v.innerHTML=`<h2>Pague à vista.</h2><p class="amt">+ ${brl(-g)} <span>em dinheiro de hoje</span></p><p class="why">O desconto do Pix vale mais do que o dinheiro renderia até as faturas.</p>`;
  }else{
   v.className='verdict empate';
-  v.innerHTML=`<small>Recomendação</small><h2>Tanto faz</h2><p class="big">${brl(Math.abs(g))}</p><p>A diferença entre as opções é menor que R$ 0,50. Escolha pela conveniência.</p>`;
+  v.innerHTML=`<h2>Tanto faz.</h2><p class="amt">${brl(Math.abs(g))} <span>de diferença</span></p><p class="why">As duas opções saem praticamente iguais. Escolha a mais prática.</p>`;
  }
 
- const itens=[
-  {t:'À vista no Pix (sai hoje)',v:vista,best:g<=-0.5},
-  {t:'Parcelado, em valor de hoje',v:r.vpParc,best:g>=0.5},
-  {t:'Parcelado, soma das parcelas',v:r.total,best:false}
- ];
- const mx=Math.max(...itens.map(i=>i.v));
- $('bars').innerHTML=itens.map(i=>`<div class="bar${i.best?' best':''}"><div><span>${i.t}</span><b>${brl(i.v)}</b></div><i style="width:${(i.v/mx*100).toFixed(1)}%"></i></div>`).join('');
+ // curva: o valor do Pix fica aplicado e paga as parcelas
+ const pts=[{t:+compra,b:vista}];let bal=vista,du0=0;
+ for(const l of L){bal*=Math.pow(1+r.dAplic,l.du-du0);pts.push({t:+l.pag,b:bal});bal-=l.valor;pts.push({t:+l.pag,b:bal,pag:true});du0=l.du}
+ curva={pts,vista,fim:bal,ini:compra,ult:ult.pag};
+ $('curva').hidden=false;
+ $('curvaTxt').innerHTML=`Se os <b>${brl(vista)}</b> do Pix ficarem aplicados pagando as parcelas, ${bal>=0?`sobram <b>${brl(bal)}</b>`:`faltam <b>${brl(-bal)}</b>`} quando a última for paga, em ${dt(ult.pag)}.`;
+ draw();
 
  const mAplic=mensal(r.dAplic);
- let juros;
- if(r.total<=vista+0.005)juros=`<b>Juros do parcelamento:</b> nenhum. A soma das parcelas (${brl(r.total)}) não passa do valor à vista, então parcelar sempre ganha.`;
- else if(r.taxaImp===null)juros=`<b>Juros do parcelamento:</b> muito altos para calcular. O desconto do à vista é enorme.`;
- else juros=`<b>Juros embutidos no parcelamento:</b> ${pc(mensal(r.taxaImp)*100)} a.m. (${pc(r.taxaImp/r.dCdi*100,0)} do CDI). Sua aplicação rende ${pc(mAplic*100)} a.m., ${r.taxaImp<r.dAplic?'mais que esses juros, por isso o dinheiro aplicado paga a diferença.':'menos que esses juros, por isso o desconto do à vista vale mais.'}`;
- $('facts').innerHTML=[
-  `<b>Ponto de equilíbrio:</b> o à vista só compensa se custar até <b>${brl(r.vpParc)}</b>, ou seja, com desconto de pelo menos <b>${pc(r.descEq*100)}</b> sobre o parcelado (${brl(r.total)}).`,
-  juros,
-  `Sua aplicação: <b>${pc(pct,0)} do CDI</b> (CDI ${pc(cdi)} a.a.) = ${pc(mAplic*100)} a.m. <button type="button" class="link" id="editPct">alterar</button>`
- ].map(x=>`<li>${x}</li>`).join('');
+ let jur;
+ if(r.total<=vista+0.005)jur=`<strong>Nenhum</strong><p>O parcelado não custa mais que o Pix. Sua aplicação rende <b>${pc(mAplic*100)} ao mês</b>.</p>`;
+ else if(r.taxaImp===null)jur=`<strong>Muito altos</strong><p>O desconto do Pix é grande demais para comparar.</p>`;
+ else jur=`<strong>${pc(mensal(r.taxaImp)*100)} <small style="font-size:19px;font-weight:700">ao mês</small></strong><p>Sua aplicação rende <b>${pc(mAplic*100)} ao mês</b> (${dec(pct,0)}% do CDI).</p>`;
+ $('numeros').hidden=false;
+ $('numeros').innerHTML=`<div class="num"><h3>Desconto mínimo no Pix</h3><strong>${pc(Math.max(0,r.descEq)*100)}</strong><p>Pagar à vista só compensa se custar até <b>${brl(r.vpParc)}</b>.</p></div><div class="num"><h3>Juros embutidos no parcelado</h3>${jur}</div>`;
 
- $('tb').innerHTML=L.map(l=>`<tr><td>${l.n}ª</td><td>${dt(l.pag)}</td><td>${l.du}</td><td>${brl(l.valor)}</td><td>${brl(l.vp)}</td><td>${brl(l.rendeu)}</td></tr>`).join('')+
-  `<tr><td><b>Total</b></td><td></td><td></td><td><b>${brl(r.total)}</b></td><td><b>${brl(r.vpParc)}</b></td><td><b>${brl(r.total-r.vpParc)}</b></td></tr>`;
+ $('det').hidden=false;
+ $('detTxt').textContent=n===1?'Ver o pagamento':`Ver as ${n} parcelas`;
+ $('tb').innerHTML=L.map(l=>`<tr><td>${l.n}ª</td><td>${dt(l.pag)}</td><td>${l.du}</td><td>${brl(l.valor)}</td><td>${brl(l.vp)}</td><td>${brl(l.rendeu)}</td></tr>`).join('')
+  +`<tr class="tot"><td>Total</td><td></td><td></td><td>${brl(r.total)}</td><td>${brl(r.vpParc)}</td><td>${brl(r.total-r.vpParc)}</td></tr>`;
 }
+
+function draw(){
+ const svg=$('svg');
+ if(!curva){svg.innerHTML='';return}
+ const W=svg.clientWidth||600,H=210,pt=30,pb=26,px=6;
+ const {pts,fim}=curva,t0=pts[0].t,t1=pts[pts.length-1].t;
+ const bs=pts.map(p=>p.b),ymax=Math.max(...bs),ymin=Math.min(0,...bs);
+ const x=t=>px+(t-t0)/((t1-t0)||1)*(W-2*px);
+ const y=b=>pt+(ymax-b)/((ymax-ymin)||1)*(H-pt-pb);
+ const linha=pts.map((p,i)=>`${i?'L':'M'}${x(p.t).toFixed(1)},${y(p.b).toFixed(1)}`).join('');
+ const area=`${linha}L${x(t1).toFixed(1)},${y(0).toFixed(1)}L${x(t0).toFixed(1)},${y(0).toFixed(1)}Z`;
+ const dots=pts.filter(p=>p.pag).slice(0,-1).map(p=>`<circle class="dot" cx="${x(p.t).toFixed(1)}" cy="${y(p.b).toFixed(1)}" r="3.5"/>`).join('');
+ const yz=y(0),yf=y(fim);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<path class="area" d="${area}"/><line class="zero" x1="0" x2="${W}" y1="${yz}" y2="${yz}"/><path class="ln" d="${linha}"/>${dots}`
+  +`<circle class="fim" cx="${x(t1).toFixed(1)}" cy="${yf.toFixed(1)}" r="6"/>`
+  +`<text class="forte" x="${px}" y="${pt-12}">${brl(curva.vista)} hoje</text>`
+  +`<text class="forte" x="${W-px}" y="${pt-12}" text-anchor="end">${fim>=0?'sobram':'faltam'} ${brl(Math.abs(fim))}</text>`
+  +`<text x="${px}" y="${H-4}">${curta(curva.ini)}</text><text x="${W-px}" y="${H-4}" text-anchor="end">${curta(curva.ult)}</text>`;
+}
+const io=new IntersectionObserver(es=>{for(const e of es)verdictVisivel=e.isIntersecting||e.boundingClientRect.top<0;barra()},{rootMargin:'0px 0px -40% 0px'});io.observe($('verdict'));
+$('barra').addEventListener('click',()=>$('verdict').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+const ro=new ResizeObserver(draw);ro.observe($('svg'));
 
 function mudou(e){
- if(e&&e.target&&e.target.id==='cdi')$('cdiData').value=hojeStr();
- if(e&&e.target&&['vista','valor','n'].includes(e.target.id))$('sample').hidden=true;
+ const id=e&&e.target&&e.target.id;
+ if(id==='cdi')$('cdiData').value=hojeStr();
+ if(['vista','valor','n'].includes(id)||e&&e.target&&e.target.name==='modo')$('sample').hidden=true;
  salvar();render();
 }
-$('f').addEventListener('input',mudou);
-$('f').addEventListener('change',mudou);
+for(const el of [$('f'),$('cfgForm')]){el.addEventListener('input',mudou);el.addEventListener('change',mudou)}
 $('f').addEventListener('submit',e=>e.preventDefault());
-let fonteAuto=null;
+
+// valores em reais: seleciona ao focar e formata ao sair
+for(const id of ['vista','valor']){
+ $(id).addEventListener('focus',e=>setTimeout(()=>e.target.select(),0));
+ $(id).addEventListener('blur',e=>{const v=num(e.target.value);if(v>0){e.target.value=dec(v);salvar()}});
+}
+const passo=d=>{const s=$('n');s.value=Math.min(24,Math.max(1,+s.value+d));$('sample').hidden=true;salvar();render()};
+$('menos').addEventListener('click',()=>passo(-1));
+$('mais').addEventListener('click',()=>passo(1));
+
+const dlg=$('cfg');
+$('abrirCfg').addEventListener('click',()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{salvar();render()});
+
+$('limpar').addEventListener('click',()=>{$('vista').value='';$('valor').value='';$('n').value='1';$('compra').value=hojeStr();$('sample').hidden=true;salvar();render();$('vista').focus()});
+
 async function buscarCDI(){
- // Busca o CDI anualizado (série SGS 4389); se falhar, tenta a taxa diária (série 12).
+ // CDI anualizado (série SGS 4389); se falhar, a taxa diária (série 12) anualizada.
  const series=[[4389,v=>v],[12,v=>(Math.pow(1+v/100,252)-1)*100]];
  for(const[s,conv]of series){
   try{
@@ -309,15 +458,10 @@ async function buscarCDI(){
 buscarCDI().then(res=>{
  if(!res)return;
  fonteAuto=res;
- if(res.iso>=($('cdiData').value||'')){
-  $('cdi').value=res.v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-  $('cdiData').value=res.iso;
-  salvar();
- }
+ if(res.iso>=($('cdiData').value||'')){$('cdi').value=dec(res.v);$('cdiData').value=res.iso;salvar()}
  render();
 });
-$('limpar').addEventListener('click',()=>{$('vista').value='';$('valor').value='';$('n').value='1';$('compra').value=hojeStr();$('sample').hidden=true;salvar();render();$('vista').focus()});
-$('facts').addEventListener('click',e=>{if(e.target.id==='editPct'){$('cfg').open=true;$('pct').focus();$('pct').scrollIntoView({block:'center'})}});
+
 render();
 }
 </script>
