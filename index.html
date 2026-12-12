@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parcelar ou à vista?</title>
 <meta name="claude:search" content="Calculadora que diz se vale mais a pena parcelar uma compra no cartão de crédito ou pagar à vista no Pix, considerando o rendimento do dinheiro aplicado a um percentual do CDI até cada vencimento de fatura. Mostra o veredito, o ganho em reais a valor de hoje, o desconto de equilíbrio e os juros embutidos no parcelamento. Simulador financeiro de página única, branco com faixa azul.">
+<meta name="theme-color" content="#1d2bd8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parcelar?">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -105,7 +112,7 @@ tfoot td{font-weight:600;border-bottom:0}
    <label>Dia de vencimento da fatura<input id="venc" inputmode="numeric"></label>
   </div>
   <p class="hint" id="cdiAviso"></p>
-  <p class="hint">Confira o CDI atual no site da <a href="https://www.b3.com.br/">B3</a> ou do <a href="https://www.bcb.gov.br/">Banco Central</a> (www.b3.com.br, www.bcb.gov.br). Tudo fica salvo neste navegador.</p>
+  <p class="hint">Confira o CDI atual no site da <a href="https://www.b3.com.br/">B3</a> ou do <a href="https://www.bcb.gov.br/">Banco Central</a> (www.b3.com.br, www.bcb.gov.br). Quando há internet, o CDI é atualizado sozinho pelo Banco Central; se a consulta falhar, vale o último valor salvo. Tudo fica salvo neste navegador.</p>
  </details>
 </form>
 <section id="out" aria-live="polite">
@@ -223,7 +230,7 @@ function render(){
  const idade=cdiData?Math.round((new Date()-cdiData)/864e5):null;
  const aviso=$('cdiAviso');
  if(idade!==null&&idade>45){aviso.textContent=`O CDI informado é de ${dt(cdiData)}, há ${idade} dias. Confira se houve reunião do Copom desde então.`;aviso.className='hint warn'}
- else{aviso.textContent=cdiData?`CDI de ${dt(cdiData)}.`:'';aviso.className='hint'}
+ else{aviso.textContent=cdiData?`CDI de ${dt(cdiData)}${fonteAuto&&fonteAuto.iso===$('cdiData').value?', atualizado automaticamente pelo Banco Central':''}.`:'';aviso.className='hint'}
 
  const vista=num($('vista').value),valor=num($('valor').value),n=+$('n').value,compra=parseData($('compra').value);
  if(!(cdi>0)||!(pct>0)){vazio('Informe o CDI e o rendimento da aplicação nas configurações.');return}
@@ -281,6 +288,34 @@ function mudou(e){
 $('f').addEventListener('input',mudou);
 $('f').addEventListener('change',mudou);
 $('f').addEventListener('submit',e=>e.preventDefault());
+let fonteAuto=null;
+async function buscarCDI(){
+ // Busca o CDI anualizado (série SGS 4389); se falhar, tenta a taxa diária (série 12).
+ const series=[[4389,v=>v],[12,v=>(Math.pow(1+v/100,252)-1)*100]];
+ for(const[s,conv]of series){
+  try{
+   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+   const r=await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${s}/dados/ultimos/1?formato=json`,{signal:ctl.signal});
+   clearTimeout(t);
+   if(!r.ok)continue;
+   const j=await r.json(),u=j[j.length-1];
+   const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(u.data),v=conv(Number(u.valor));
+   if(!m||!(v>0&&v<100))continue;
+   return{iso:`${m[3]}-${m[2]}-${m[1]}`,v:Math.round(v*100)/100};
+  }catch(e){}
+ }
+ return null;
+}
+buscarCDI().then(res=>{
+ if(!res)return;
+ fonteAuto=res;
+ if(res.iso>=($('cdiData').value||'')){
+  $('cdi').value=res.v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('cdiData').value=res.iso;
+  salvar();
+ }
+ render();
+});
 $('limpar').addEventListener('click',()=>{$('vista').value='';$('valor').value='';$('n').value='1';$('compra').value=hojeStr();$('sample').hidden=true;salvar();render();$('vista').focus()});
 $('facts').addEventListener('click',e=>{if(e.target.id==='editPct'){$('cfg').open=true;$('pct').focus();$('pct').scrollIntoView({block:'center'})}});
 render();
